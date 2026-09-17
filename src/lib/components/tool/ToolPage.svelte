@@ -23,6 +23,7 @@
 		actionLabel = '',
 		inputLabel = m.json_input_label(),
 		outputLabel = m.output_label(),
+		inputLanguage = 'json',
 		outputLanguage = 'json',
 
 		// diff mode
@@ -56,6 +57,7 @@
 		actionLabel?: string;
 		inputLabel?: string;
 		outputLabel?: string;
+		inputLanguage?: string;
 		outputLanguage?: string;
 
 		diffTransform?: (left: string, right: string) => string;
@@ -236,7 +238,11 @@
 					<span class="tp__panel-label">{inputLabel}</span>
 				</div>
 				<div class="tp__editor">
-					<MonacoEditor bind:value={editor!.input} placeholder={m.editor_placeholder()} />
+					<MonacoEditor
+						bind:value={editor!.input}
+						placeholder={m.editor_placeholder()}
+						language={inputLanguage}
+					/>
 				</div>
 			</div>
 			<!-- Output -->
@@ -261,7 +267,11 @@
 					<span class="tp__panel-label">Raw JSON Input</span>
 				</div>
 				<div class="tp__editor">
-					<MonacoEditor bind:value={editor!.input} placeholder={m.editor_placeholder()} />
+					<MonacoEditor
+						bind:value={editor!.input}
+						placeholder={m.editor_placeholder()}
+						language={inputLanguage}
+					/>
 				</div>
 			</div>
 			<!-- Tree View -->
