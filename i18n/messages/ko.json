@@ -598,6 +598,7 @@
 	"contact_maintainer_source": "소스 코드",
 	"byline_written_by": "작성 및 운영",
 	"byline_updated": "최종 수정",
+	"byline_source": "소스 보기",
 	"table_note": "설명",
 	"example_input_label": "입력",
 	"example_output_label": "출력",

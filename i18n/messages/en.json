@@ -598,6 +598,7 @@
 	"contact_maintainer_source": "Source code",
 	"byline_written_by": "Written and maintained by",
 	"byline_updated": "Last updated",
+	"byline_source": "View source",
 	"table_note": "Notes",
 	"example_input_label": "Input",
 	"example_output_label": "Output",
