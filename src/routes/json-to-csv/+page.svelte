@@ -58,13 +58,6 @@
 			{ title: m.to_csv_pit3_t(), desc: m.to_csv_pit3_d() }
 		]
 	}}
-	howto={[
-		{ step: m.to_csv_howto_s1(), desc: m.to_csv_howto_s1_desc() },
-		{ step: m.to_csv_howto_s2(), desc: m.to_csv_howto_s2_desc() },
-		{ step: m.to_csv_howto_s3(), desc: m.to_csv_howto_s3_desc() }
-	]}
-	features={[m.to_csv_feature1(), m.to_csv_feature2(), m.to_csv_feature3(), m.to_csv_feature4()]}
-	usecases={[m.to_csv_usecase1(), m.to_csv_usecase2(), m.to_csv_usecase3()]}
 	faqs={[
 		{ question: m.to_csv_faq_q1(), answer: m.to_csv_faq_a1() },
 		{ question: m.to_csv_faq_q2(), answer: m.to_csv_faq_a2() },

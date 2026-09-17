@@ -69,13 +69,6 @@
 			{ title: m.sorter_pit3_t(), desc: m.sorter_pit3_d() }
 		]
 	}}
-	howto={[
-		{ step: m.sorter_howto_s1(), desc: m.sorter_howto_s1_desc() },
-		{ step: m.sorter_howto_s2(), desc: m.sorter_howto_s2_desc() },
-		{ step: m.sorter_howto_s3(), desc: m.sorter_howto_s3_desc() }
-	]}
-	features={[m.sorter_feature1(), m.sorter_feature2(), m.sorter_feature3(), m.sorter_feature4()]}
-	usecases={[m.sorter_usecase1(), m.sorter_usecase2(), m.sorter_usecase3()]}
 	faqs={[
 		{ question: m.sorter_faq_q1(), answer: m.sorter_faq_a1() },
 		{ question: m.sorter_faq_q2(), answer: m.sorter_faq_a2() },

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { MetaTags, JsonLd } from 'svelte-meta-tags';
 	import AuthorByline from '$lib/components/ui/AuthorByline.svelte';
-	import { AUTHOR, CONTENT_DATES } from '$lib/config/site';
 	import MonacoEditor from '$lib/components/editor/MonacoEditor.svelte';
 	import TreeView from '$lib/components/editor/TreeView.svelte';
 	import CopyButton from '$lib/components/ui/CopyButton.svelte';
@@ -39,9 +38,6 @@
 		reference,
 		examples,
 		pitfalls,
-		howto,
-		features,
-		usecases,
 		faqs,
 
 		// slots
@@ -87,9 +83,6 @@
 			note?: string;
 		};
 		pitfalls?: { title: string; items: Array<{ title: string; desc: string; code?: string }> };
-		howto?: Array<{ step: string; desc: string }>;
-		features?: string[];
-		usecases?: string[];
 		faqs: Array<{ question: string; answer: string }>;
 
 		toolbarExtra?: Snippet;
@@ -166,24 +159,6 @@
 		}))
 	}}
 />
-
-{#if howto && howto.length > 0}
-	<JsonLd
-		schema={{
-			'@type': 'HowTo',
-			name: title,
-			description: intro,
-			author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
-			dateModified: CONTENT_DATES.modified,
-			step: howto.map((item, i) => ({
-				'@type': 'HowToStep',
-				position: i + 1,
-				name: item.step,
-				text: item.desc
-			}))
-		}}
-	/>
-{/if}
 
 {#if hero}
 	{@render hero()}
@@ -428,33 +403,6 @@
 					<pre><code>{item.code}</code></pre>
 				{/if}
 			{/each}
-		{/if}
-
-		{#if howto && howto.length > 0}
-			<h3>{m.section_howto()}</h3>
-			<ol>
-				{#each howto as item, i (i)}
-					<li><strong>{item.step}</strong>: {item.desc}</li>
-				{/each}
-			</ol>
-		{/if}
-
-		{#if features && features.length > 0}
-			<h3>{m.section_features()}</h3>
-			<ul>
-				{#each features as feature, i (i)}
-					<li>{feature}</li>
-				{/each}
-			</ul>
-		{/if}
-
-		{#if usecases && usecases.length > 0}
-			<h3>{m.section_usecases()}</h3>
-			<ul>
-				{#each usecases as usecase, i (i)}
-					<li>{usecase}</li>
-				{/each}
-			</ul>
 		{/if}
 
 		<h3>{m.section_faq()}</h3>

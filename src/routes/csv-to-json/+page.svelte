@@ -74,13 +74,6 @@ Alan,02101,`,
 			{ title: m.csv_to_json_pit3_t(), desc: m.csv_to_json_pit3_d() }
 		]
 	}}
-	howto={[
-		{ step: m.csv_to_json_howto_s1(), desc: m.csv_to_json_howto_s1_desc() },
-		{ step: m.csv_to_json_howto_s2(), desc: m.csv_to_json_howto_s2_desc() },
-		{ step: m.csv_to_json_howto_s3(), desc: m.csv_to_json_howto_s3_desc() }
-	]}
-	features={[m.csv_to_json_feature1(), m.csv_to_json_feature2(), m.csv_to_json_feature3(), m.csv_to_json_feature4()]}
-	usecases={[m.csv_to_json_usecase1(), m.csv_to_json_usecase2(), m.csv_to_json_usecase3()]}
 	faqs={[
 		{ question: m.csv_to_json_faq_q1(), answer: m.csv_to_json_faq_a1() },
 		{ question: m.csv_to_json_faq_q2(), answer: m.csv_to_json_faq_a2() },
