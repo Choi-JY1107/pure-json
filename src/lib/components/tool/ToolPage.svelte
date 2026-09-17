@@ -407,10 +407,8 @@
 
 		<h3>{m.section_faq()}</h3>
 		{#each faqs as faq, i (i)}
-			<details>
-				<summary><strong>{faq.question}</strong></summary>
-				<p>{faq.answer}</p>
-			</details>
+			<h4>{faq.question}</h4>
+			<p>{faq.answer}</p>
 		{/each}
 	</article>
 
@@ -548,12 +546,6 @@
 	.tp__article {
 		@apply mt-6 pt-6;
 		border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
-	}
-	.tp__article :global(details) {
-		@apply py-1;
-	}
-	.tp__article :global(summary) {
-		@apply cursor-pointer;
 	}
 
 	/* ── Reference table ── */
