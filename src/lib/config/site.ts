@@ -11,6 +11,7 @@ export const PAGES = [
 	'json-to-yaml',
 	'json-to-csv',
 	'csv-to-json',
+	'yaml-to-json',
 	'json-to-xml',
 	'json-diff'
 ] as const;

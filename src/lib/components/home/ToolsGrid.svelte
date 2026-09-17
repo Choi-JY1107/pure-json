@@ -11,7 +11,8 @@
 		{ href: '/json-to-yaml', icon: 'description', label: m.sidebar_to_yaml(), desc: m.to_yaml_description() },
 		{ href: '/json-to-csv', icon: 'table_chart', label: m.sidebar_to_csv(), desc: m.to_csv_description() },
 		{ href: '/json-to-xml', icon: 'terminal', label: m.sidebar_to_xml(), desc: m.to_xml_description() },
-		{ href: '/csv-to-json', icon: 'upload_file', label: m.sidebar_csv_to_json(), desc: m.csv_to_json_description() }
+		{ href: '/csv-to-json', icon: 'upload_file', label: m.sidebar_csv_to_json(), desc: m.csv_to_json_description() },
+		{ href: '/yaml-to-json', icon: 'description', label: m.sidebar_yaml_to_json(), desc: m.yaml_to_json_description() }
 	]);
 </script>
 
