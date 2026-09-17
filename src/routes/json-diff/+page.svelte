@@ -62,13 +62,6 @@ right: ["b","c","a"]
 			{ title: m.diff_pit3_t(), desc: m.diff_pit3_d() }
 		]
 	}}
-	howto={[
-		{ step: m.diff_howto_s1(), desc: m.diff_howto_s1_desc() },
-		{ step: m.diff_howto_s2(), desc: m.diff_howto_s2_desc() },
-		{ step: m.diff_howto_s3(), desc: m.diff_howto_s3_desc() }
-	]}
-	features={[m.diff_feature1(), m.diff_feature2(), m.diff_feature3(), m.diff_feature4()]}
-	usecases={[m.diff_usecase1(), m.diff_usecase2(), m.diff_usecase3()]}
 	faqs={[
 		{ question: m.diff_faq_q1(), answer: m.diff_faq_a1() },
 		{ question: m.diff_faq_q2(), answer: m.diff_faq_a2() },

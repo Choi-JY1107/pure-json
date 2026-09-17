@@ -114,10 +114,8 @@
 		{#if faqs.length > 0}
 			<h2>{m.section_faq()}</h2>
 			{#each faqs as faq, j (j)}
-				<details>
-					<summary><strong>{faq.question}</strong></summary>
-					<p>{@html faq.answer}</p><!-- eslint-disable-line svelte/no-at-html-tags -->
-				</details>
+				<h3>{faq.question}</h3>
+				<p>{@html faq.answer}</p><!-- eslint-disable-line svelte/no-at-html-tags -->
 			{/each}
 		{/if}
 	</article>
