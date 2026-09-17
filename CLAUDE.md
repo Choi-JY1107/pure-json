@@ -44,7 +44,9 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
   - `guides/` — 교육 가이드 인덱스 및 6개 가이드 (what-is-json, json-vs-yaml-xml, json-syntax-errors, json-rest-api, json-schema, large-json-files)
 - `src/lib/components/` — Svelte 컴포넌트 (editor, layout, ui, tool, home, guide)
   - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(10개 도구 내부 링크)
-  - `tool/ToolPage.svelte` — 10개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `howto`, `features`, `usecases`, `faqs`
+  - `tool/ToolPage.svelte` — 10개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`
+    - `howto`/`features`/`usecases`는 ADR-009에서 제거했다. 10개 페이지에 동일 골격으로 반복되어 자동 생성 페이지로 보이게 만드는 요인이었다. **다시 추가하지 말 것**
+    - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
 - `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, to-xml, json-sorter, json-diff, tree-parser)
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
@@ -76,15 +78,22 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 - **DaisyUI 컴포넌트 클래스** (`btn`, `select`, `alert`, `tabs`, `stats`, `drawer` 등)는 `@apply`에서 사용 불가 → HTML에 인라인으로 BEM 클래스와 함께 배치
 - `<style>` 블록 상단에 `@reference "../../../app.css";` (또는 적절한 상대 경로) 필수
 
-### 콘텐츠 작성 규칙 (ADR-008)
+### 콘텐츠 작성 규칙 (ADR-008, ADR-009)
 
 - **도구 페이지는 서로 다른 종류의 콘텐츠를 담을 것** — 같은 틀에 다른 단어를 채우면
-  AdSense가 "가치 없는 콘텐츠"로 판정한다. 실제로 그렇게 거절된 이력이 있다.
+  AdSense가 "가치 없는 콘텐츠"로 판정한다. 실제로 그렇게 **두 번** 거절된 이력이 있다.
 - **차별화의 재료는 구현의 실제 동작** — `src/lib/utils/`의 코드를 읽고 실행해서
   그 도구에만 있는 동작, 정규화, 한계, 함정을 뽑아낸다.
 - **레퍼런스 표와 예시에 적는 값은 반드시 실행해서 확인할 것** — 검증 없이 쓴 문서는
   허위 주장이 되고 그 자체로 감점 요인이다. 실제로 4건이 그런 상태였다.
 - 문서가 주장하는 동작과 코드가 다르면 **코드를 고치는 쪽을 우선 검토**한다.
+- **단어 수를 늘리는 것으로 해결하려 하지 말 것** — 367 → 1,112단어로 3배 늘렸는데
+  같은 사유로 또 떨어졌다. 문제는 양이 아니라 페이지마다 반복되는 골격이었다 (ADR-009).
+- **모든 페이지에 같은 문구를 반복하는 섹션을 만들지 말 것** — 도구별로 다를 수 없는
+  내용이면 애초에 그 페이지에 둘 이유가 없다.
+- **콘텐츠를 접어두지 말 것** — 아코디언 안의 텍스트는 심사자에게 보이지 않는다.
+- **가이드가 실제 콘텐츠 축이다** — 도구 하단 설명은 구글이 콘텐츠로 세지 않는다.
+  분량을 늘려야 한다면 `src/routes/guides/`를 늘린다.
 
 ### 에디터 상태 관리
 
@@ -105,6 +114,12 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 
 - **커밋 전에 사용자에게 테스트를 먼저 요청할 것** — 사용자가 확인한 후에만 커밋
 - 린트(`npm run lint`) 통과 확인 후 커밋
+- **Conventional Commits 접두어 사용** — `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `style:`
+- **커밋 메시지는 한 줄로만 작성** — 본문 단락과 불릿 목록을 붙이지 않는다.
+  가운뎃점(`·`)과 dash도 쓰지 않는다. 상세 설명은 커밋 본문이 아니라 `docs/decisions/`의 ADR에 쓴다
+- **커밋은 작은 단위로 쪼갠다** — 한 커밋에 여러 관심사를 섞지 않는다
+- **기능 구현은 브랜치를 분리해서 진행** — `feature/<주제>` 브랜치에서 작업한 뒤 `main`에 병합.
+  `main`에서 직접 개발하지 않는다
 
 ## 주의사항
 
