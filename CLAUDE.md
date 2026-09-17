@@ -114,6 +114,12 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 
 - **커밋 전에 사용자에게 테스트를 먼저 요청할 것** — 사용자가 확인한 후에만 커밋
 - 린트(`npm run lint`) 통과 확인 후 커밋
+- **Conventional Commits 접두어 사용** — `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `style:`
+- **커밋 메시지는 한 줄로만 작성** — 본문 단락과 불릿 목록을 붙이지 않는다.
+  가운뎃점(`·`)과 dash도 쓰지 않는다. 상세 설명은 커밋 본문이 아니라 `docs/decisions/`의 ADR에 쓴다
+- **커밋은 작은 단위로 쪼갠다** — 한 커밋에 여러 관심사를 섞지 않는다
+- **기능 구현은 브랜치를 분리해서 진행** — `feature/<주제>` 브랜치에서 작업한 뒤 `main`에 병합.
+  `main`에서 직접 개발하지 않는다
 
 ## 주의사항
 
