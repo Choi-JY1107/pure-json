@@ -31,6 +31,8 @@ import 'monaco-editor/esm/vs/language/json/monaco.contribution';
 import 'monaco-editor/esm/vs/basic-languages/typescript/typescript.contribution';
 // YAML: Monarch tokenizer only (~7KB)
 import 'monaco-editor/esm/vs/basic-languages/yaml/yaml.contribution';
+// XML: Monarch tokenizer only
+import 'monaco-editor/esm/vs/basic-languages/xml/xml.contribution';
 
 // ── API entry point (no language bundling) ───────────────────
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
