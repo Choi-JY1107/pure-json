@@ -75,7 +75,6 @@ Alan,02101,`,
 		]
 	}}
 	faqs={[
-		{ question: m.csv_to_json_faq_q1(), answer: m.csv_to_json_faq_a1() },
 		{ question: m.csv_to_json_faq_q2(), answer: m.csv_to_json_faq_a2() },
 		{ question: m.csv_to_json_faq_q3(), answer: m.csv_to_json_faq_a3() },
 		{ question: m.csv_to_json_faq_q4(), answer: m.csv_to_json_faq_a4() },

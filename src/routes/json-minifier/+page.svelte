@@ -72,7 +72,6 @@
 		{ question: m.minifier_faq_q1(), answer: m.minifier_faq_a1() },
 		{ question: m.minifier_faq_q2(), answer: m.minifier_faq_a2() },
 		{ question: m.minifier_faq_q3(), answer: m.minifier_faq_a3() },
-		{ question: m.minifier_faq_q4(), answer: m.minifier_faq_a4() },
 		{ question: m.minifier_faq_q5(), answer: m.minifier_faq_a5() },
 		{ question: m.minifier_faq_q6(), answer: m.minifier_faq_a6() },
 		{ question: m.minifier_faq_q7(), answer: m.minifier_faq_a7() }

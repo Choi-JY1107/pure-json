@@ -71,7 +71,6 @@
 	}}
 	faqs={[
 		{ question: m.sorter_faq_q1(), answer: m.sorter_faq_a1() },
-		{ question: m.sorter_faq_q2(), answer: m.sorter_faq_a2() },
 		{ question: m.sorter_faq_q3(), answer: m.sorter_faq_a3() },
 		{ question: m.sorter_faq_q4(), answer: m.sorter_faq_a4() },
 		{ question: m.sorter_faq_q5(), answer: m.sorter_faq_a5() },
