@@ -13,7 +13,13 @@
 		{ href: '/json-to-xml', icon: 'terminal', label: m.sidebar_to_xml(), desc: m.to_xml_description() },
 		{ href: '/csv-to-json', icon: 'upload_file', label: m.sidebar_csv_to_json(), desc: m.csv_to_json_description() },
 		{ href: '/yaml-to-json', icon: 'description', label: m.sidebar_yaml_to_json(), desc: m.yaml_to_json_description() },
-		{ href: '/xml-to-json', icon: 'terminal', label: m.sidebar_xml_to_json(), desc: m.xml_to_json_description() }
+		{ href: '/xml-to-json', icon: 'terminal', label: m.sidebar_xml_to_json(), desc: m.xml_to_json_description() },
+		{
+			href: '/jwt-decoder',
+			icon: 'key',
+			label: m.sidebar_jwt_decoder(),
+			desc: m.jwt_decoder_description()
+		}
 	]);
 </script>
 

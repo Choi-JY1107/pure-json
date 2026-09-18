@@ -23,6 +23,7 @@ const config = {
 				'/yaml-to-json',
 				'/xml-to-json',
 				'/json-to-xml',
+				'/jwt-decoder',
 				'/json-diff',
 				'/guides',
 				'/guides/what-is-json',
