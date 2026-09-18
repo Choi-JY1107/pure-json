@@ -19,6 +19,7 @@
 | JSON → CSV | JSON 배열을 CSV 형식으로 변환 | Done |
 | CSV → JSON | CSV 데이터를 JSON 배열로 변환 | Done |
 | YAML → JSON | YAML을 JSON으로 변환. 멀티 도큐먼트, 머지 키, YAML 1.2 타입 해석 | Done |
+| XML → JSON | XML을 JSON으로 변환. 속성, CDATA, 네임스페이스, 반복 요소 | Done |
 | JSON → XML | JSON을 XML 문서로 변환 | Done |
 | JSON Key Sorter | 키를 알파벳순(asc/desc)으로 재귀 정렬 | Done |
 | JSON Diff | 두 JSON 문서의 차이점 비교 | Done |
@@ -174,8 +175,15 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
       `"2026-01-01T00:00:00.000Z"`로 값을 변조한다. 멀티 도큐먼트는 JSON 배열로,
       `.inf`/`.nan`은 null로 쓰지 않고 오류로 반환
 - [x] `ToolPage`에 `inputLanguage` prop 추가 (입력 에디터가 항상 JSON 검사를 걸던 문제)
-- [ ] **XML → JSON** — 파서 선택 필요. DOMParser는 브라우저 전용이고 직접 구현은
-      CDATA/엔티티/네임스페이스 처리 부담이 크다. 결정 후 진행
+- [x] **XML → JSON** — `DOMParser` 채택. 스펙 준수 파서를 번들 비용 0으로 쓸 수 있고
+      CDATA/엔티티/네임스페이스를 직접 구현하는 위험을 피한다. Node에서 검증할 수 없는
+      문제는 매핑 로직을 파싱에서 분리(`XmlNode` 인터페이스)하고 DOMParser 의존 동작은
+      브라우저에서 실행해 확인하는 방식으로 해결했다
+      - 모든 값을 문자열로 유지 (CSV → JSON과 동일 원칙, `07030`이 7030이 되지 않게)
+      - 속성은 `@` 접두어, 인접 텍스트는 `#text`, 이름이 같은 형제는 배열
+      - 항목 하나짜리 목록이 스칼라로 내려앉는 것은 XML 자체의 모호함이라 문서에 명시
+- [x] XML Monarch 토크나이저 번들 누락 수정 (`json-to-xml`이 `outputLanguage="xml"`을
+      쓰는데도 구문 강조가 동작하지 않고 있었다)
 - [ ] **JWT 디코더** — 브랜드 적합도 최상. JWT는 살아있는 자격증명이므로
       "서버 없음"이 마케팅 문구가 아니라 기능이 되는 유일한 도구
 - [ ] **JSON Schema 생성/검증** — 가이드는 있는데 도구가 없어 콘텐츠와 끊겨 있다

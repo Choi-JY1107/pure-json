@@ -19,7 +19,8 @@
 
 	const toJson = $derived([
 		{ href: '/csv-to-json', icon: 'upload_file', label: m.sidebar_csv_to_json() },
-		{ href: '/yaml-to-json', icon: 'description', label: m.sidebar_yaml_to_json() }
+		{ href: '/yaml-to-json', icon: 'description', label: m.sidebar_yaml_to_json() },
+		{ href: '/xml-to-json', icon: 'terminal', label: m.sidebar_xml_to_json() }
 	]);
 
 	const guides = $derived([

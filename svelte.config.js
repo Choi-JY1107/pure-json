@@ -21,6 +21,7 @@ const config = {
 				'/json-to-csv',
 				'/csv-to-json',
 				'/yaml-to-json',
+				'/xml-to-json',
 				'/json-to-xml',
 				'/json-diff',
 				'/guides',

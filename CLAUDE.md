@@ -39,7 +39,7 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 ## 프로젝트 구조
 
 - `src/routes/` — 페이지 라우트 (lang prefix 없음, Paraglide가 브라우저 언어 감지)
-  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `yaml-to-json/`, `json-to-xml/`, `json-diff/`
+  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `yaml-to-json/`, `json-to-xml/`, `xml-to-json/`, `json-diff/`
   - `privacy/`, `terms/`, `about/`, `contact/` — 정책/정보/연락처 페이지 (contact는 mailto: contact@purejson.org)
   - `guides/` — 교육 가이드 인덱스 및 6개 가이드 (what-is-json, json-vs-yaml-xml, json-syntax-errors, json-rest-api, json-schema, large-json-files)
 - `src/lib/components/` — Svelte 컴포넌트 (editor, layout, ui, tool, home, guide)
@@ -48,11 +48,12 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
     - `howto`/`features`/`usecases`는 ADR-009에서 제거했다. 10개 페이지에 동일 골격으로 반복되어 자동 생성 페이지로 보이게 만드는 요인이었다. **다시 추가하지 말 것**
     - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
-- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, json-sorter, json-diff, tree-parser)
+- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-sorter, json-diff, tree-parser)
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)
 - `src/lib/paraglide/` — 자동 생성 i18n 런타임 (직접 수정 금지)
-- `src/lib/monaco/` — Monaco 에디터 초기화
+- `src/lib/monaco/` — Monaco 에디터 초기화. 언어는 cherry-pick 임포트이므로 새 언어를 쓰려면
+  `index.ts`와 `vite.config.ts`의 `optimizeDeps.include` 양쪽에 contribution을 추가해야 한다
 - `i18n/messages/` — 번역 메시지 파일 (en.json, ko.json, ja.json)
 - `docs/planning.md` — 기획안 및 로드맵
 - `docs/decisions/` — ADR (Architecture Decision Records)
