@@ -24,6 +24,7 @@ const config = {
 				'/xml-to-json',
 				'/json-to-xml',
 				'/json-to-schema',
+				'/json-schema-validator',
 				'/jwt-decoder',
 				'/json-diff',
 				'/guides',

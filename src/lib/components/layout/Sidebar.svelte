@@ -7,7 +7,8 @@
 		{ href: '/json-formatter', icon: 'format_align_left', label: m.sidebar_formatter() },
 		{ href: '/json-minifier', icon: 'compress', label: m.sidebar_minifier() },
 		{ href: '/json-sorter', icon: 'sort', label: m.sidebar_sorter() },
-		{ href: '/json-diff', icon: 'difference', label: m.sidebar_diff() }
+		{ href: '/json-diff', icon: 'difference', label: m.sidebar_diff() },
+		{ href: '/json-schema-validator', icon: 'fact_check', label: m.sidebar_schema_validator() }
 	]);
 
 	const fromJson = $derived([
