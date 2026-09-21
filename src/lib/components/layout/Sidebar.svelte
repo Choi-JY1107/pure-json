@@ -14,7 +14,8 @@
 		{ href: '/json-to-typescript', icon: 'code', label: m.sidebar_to_typescript() },
 		{ href: '/json-to-yaml', icon: 'description', label: m.sidebar_to_yaml() },
 		{ href: '/json-to-csv', icon: 'table_chart', label: m.sidebar_to_csv() },
-		{ href: '/json-to-xml', icon: 'terminal', label: m.sidebar_to_xml() }
+		{ href: '/json-to-xml', icon: 'terminal', label: m.sidebar_to_xml() },
+		{ href: '/json-to-schema', icon: 'rule', label: m.sidebar_json_to_schema() }
 	]);
 
 	const toJson = $derived([
