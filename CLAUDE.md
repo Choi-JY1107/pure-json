@@ -17,6 +17,10 @@ PureJSON — 100% 클라이언트 사이드 JSON 도구 모음 웹앱
 - Monaco Editor (코드 편집기)
 - Inlang Paraglide JS (i18n: en, ko, ja)
 - @vite-pwa/sveltekit (오프라인 PWA)
+- ajv (JSON Schema 검증기 전용 런타임 의존성, ADR-010)
+  - draft별 엔트리포인트가 다르다. `ajv`는 draft-07, `ajv/dist/2020.js`는 2020-12
+  - 서브패스 임포트에는 확장자가 필요하다. prerender가 Node에서 돌기 때문
+  - 내부적으로 `new Function`을 쓴다. CSP를 도입하면 `unsafe-eval`이 필요하다
 - Adapter: `@sveltejs/adapter-cloudflare`를 먼저 시도하고 없으면 `adapter-static`으로 폴백 (`svelte.config.js`)
   - 실제 산출물은 **`.svelte-kit/cloudflare/`** (adapter-cloudflare가 설치되어 있어 이쪽이 선택됨)
   - 루트의 `build/`는 adapter-static 시절의 낡은 디렉토리이므로 빌드 결과 확인에 쓰지 말 것
@@ -39,16 +43,17 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 ## 프로젝트 구조
 
 - `src/routes/` — 페이지 라우트 (lang prefix 없음, Paraglide가 브라우저 언어 감지)
-  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `yaml-to-json/`, `json-to-xml/`, `xml-to-json/`, `json-to-schema/`, `jwt-decoder/`, `json-diff/`
+  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `yaml-to-json/`, `json-to-xml/`, `xml-to-json/`, `json-to-schema/`, `json-schema-validator/`, `jwt-decoder/`, `json-diff/`
   - `privacy/`, `terms/`, `about/`, `contact/` — 정책/정보/연락처 페이지 (contact는 mailto: contact@purejson.org)
   - `guides/` — 교육 가이드 인덱스 및 6개 가이드 (what-is-json, json-vs-yaml-xml, json-syntax-errors, json-rest-api, json-schema, large-json-files)
 - `src/lib/components/` — Svelte 컴포넌트 (editor, layout, ui, tool, home, guide)
-  - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(14개 도구 내부 링크)
-  - `tool/ToolPage.svelte` — 14개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`. 입력 에디터 구문 강조는 `inputLanguage`(기본 `json`), 출력은 `outputLanguage`
+  - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(15개 도구 내부 링크)
+  - `tool/ToolPage.svelte` — 15개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`. 입력 에디터 구문 강조는 `inputLanguage`(기본 `json`), 출력은 `outputLanguage`
+    - `mode="diff"`는 입력 2개를 받는다. 라벨은 `diffLeftLabel`/`diffRightLabel`/`diffResultLabel`, 샘플 버튼이 채우는 값은 `diffSampleLeft`/`diffSampleRight`(기본값은 json-diff용 쌍), 결과 패널 구문 강조는 `diffResultLanguage`(기본 `plaintext`)
     - `howto`/`features`/`usecases`는 ADR-009에서 제거했다. 모든 도구 페이지에 동일 골격으로 반복되어 자동 생성 페이지로 보이게 만드는 요인이었다. **다시 추가하지 말 것**
     - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
-- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-to-schema, jwt-decode, json-sorter, json-diff, tree-parser)
+- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-to-schema, schema-validate, jwt-decode, json-sorter, json-diff, tree-parser)
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)
 - `src/lib/paraglide/` — 자동 생성 i18n 런타임 (직접 수정 금지)

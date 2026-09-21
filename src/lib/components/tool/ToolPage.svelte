@@ -11,6 +11,14 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import type { Snippet } from 'svelte';
 
+	/** The pair the sample button loads in diff mode, unless a page overrides it. */
+	const DIFF_SAMPLE_LEFT = JSON.stringify({ name: 'John', age: 30, city: 'Seoul' }, null, 2);
+	const DIFF_SAMPLE_RIGHT = JSON.stringify(
+		{ name: 'John', age: 31, city: 'Busan', email: 'john@example.com' },
+		null,
+		2
+	);
+
 	let {
 		mode = 'dual',
 		metaTitle,
@@ -31,6 +39,9 @@
 		diffLeftLabel,
 		diffRightLabel,
 		diffResultLabel,
+		diffSampleLeft = DIFF_SAMPLE_LEFT,
+		diffSampleRight = DIFF_SAMPLE_RIGHT,
+		diffResultLanguage = 'plaintext',
 
 		// content
 		intro,
@@ -64,6 +75,9 @@
 		diffLeftLabel?: string;
 		diffRightLabel?: string;
 		diffResultLabel?: string;
+		diffSampleLeft?: string;
+		diffSampleRight?: string;
+		diffResultLanguage?: string;
 
 		intro: string;
 		body?: string[];
@@ -141,8 +155,8 @@
 	}
 
 	function loadDiffSample() {
-		diffLeft = JSON.stringify({ name: "John", age: 30, city: "Seoul" }, null, 2);
-		diffRight = JSON.stringify({ name: "John", age: 31, city: "Busan", email: "john@example.com" }, null, 2);
+		diffLeft = diffSampleLeft;
+		diffRight = diffSampleRight;
 	}
 
 	// error state (unified)
@@ -222,7 +236,11 @@
 				</div>
 			</div>
 			<div class="tp__editor tp__editor--short">
-				<MonacoEditor value={diffError || diffOutput} readOnly language="plaintext" />
+				<MonacoEditor
+					value={diffError || diffOutput}
+					readOnly
+					language={diffError ? 'plaintext' : diffResultLanguage}
+				/>
 			</div>
 		</div>
 	{/if}

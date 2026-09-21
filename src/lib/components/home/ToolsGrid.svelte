@@ -7,6 +7,12 @@
 		{ href: '/json-minifier', icon: 'compress', label: m.sidebar_minifier(), desc: m.minifier_description() },
 		{ href: '/json-sorter', icon: 'sort', label: m.sidebar_sorter(), desc: m.sorter_description() },
 		{ href: '/json-diff', icon: 'difference', label: m.sidebar_diff(), desc: m.diff_description() },
+		{
+			href: '/json-schema-validator',
+			icon: 'fact_check',
+			label: m.sidebar_schema_validator(),
+			desc: m.schema_validator_description()
+		},
 		{ href: '/json-to-typescript', icon: 'code', label: m.sidebar_to_typescript(), desc: m.to_typescript_description() },
 		{ href: '/json-to-yaml', icon: 'description', label: m.sidebar_to_yaml(), desc: m.to_yaml_description() },
 		{ href: '/json-to-csv', icon: 'table_chart', label: m.sidebar_to_csv(), desc: m.to_csv_description() },
