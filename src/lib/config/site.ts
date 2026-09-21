@@ -14,6 +14,7 @@ export const PAGES = [
 	'yaml-to-json',
 	'xml-to-json',
 	'json-to-xml',
+	'jwt-decoder',
 	'json-diff'
 ] as const;
 
@@ -46,7 +47,7 @@ export const AUTHOR = {
 /** Publication dates used in Article structured data. Bump `modified` when content changes. */
 export const CONTENT_DATES = {
 	published: '2026-03-12',
-	modified: '2026-07-30'
+	modified: '2026-09-19'
 } as const;
 
 export const LOCALE_META = {
