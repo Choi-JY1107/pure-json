@@ -56,7 +56,8 @@
 		}
 	]}
 	relatedTools={[
-		{ href: '/', label: 'JSON Viewer' },
+		{ href: '/json-to-schema', label: 'JSON Schema Generator' },
+		{ href: '/json-schema-validator', label: 'JSON Schema Validator' },
 		{ href: '/json-to-typescript', label: 'JSON → TypeScript' },
 		{ href: '/json-diff', label: 'JSON Diff' }
 	]}
