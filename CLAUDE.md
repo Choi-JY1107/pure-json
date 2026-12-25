@@ -7,7 +7,7 @@
 PureJSON — 100% 클라이언트 사이드 JSON 도구 모음 웹앱
 - URL: https://purejson.org
 - 핵심 가치: "No Server, No Data Leak" (보안 강조 → 사용자 신뢰 및 체류 시간 확보)
-- 목표: 구글 검색 유입(SEO) → 애드센스 수익 창출, 운영비 0원 유지 (Cloudflare Pages)
+- 목표: 구글 검색 유입(SEO) → 애드센스 수익 창출, 운영비 0원 유지 (Cloudflare Workers)
 
 ## 핵심 기술 스택
 
@@ -40,6 +40,26 @@ npm run lint:fix   # ESLint 자동 수정
 wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 모듈을 로드하는 것을
 `"punycode/"`로 다시 써서 막는다(경고 억제가 아니라 실제로 로드를 막는 것).
 멱등하고 실패해도 install을 중단하지 않는다. 상세와 제거 조건은 ADR-008 참고.
+
+## 배포
+
+- **`release/production` 브랜치에 푸시하면 배포된다.** Cloudflare Workers Builds가 이 브랜치를 감지해
+  자동으로 빌드하고 https://purejson.org 에 반영한다
+- **`main` 푸시만으로는 배포되지 않는다.** `main`은 개발 통합 브랜치다
+- 흐름: `feature/<주제>` → `main` 병합 → `release/production`에 `main` 병합 → 푸시
+- 운영에 바로 반영되므로 `release/production` 푸시는 **사용자가 배포를 요청했을 때만** 한다
+
+```bash
+git switch release/production
+git merge --no-ff main -m "Merge branch 'main' into release/production"
+git push origin release/production
+git switch main
+```
+
+- `npm run deploy`는 로컬 빌드를 바로 올려 브랜치와 운영 상태가 어긋날 수 있으므로 평소 배포에 쓰지 않는다
+- 배포 결과는 GitHub 커밋의 `Workers Builds: pure-json` 체크로 확인한다
+- 체크가 성공한 뒤 운영 URL에서 바뀐 페이지와 `/sitemap.xml`을 직접 확인한다
+- 미배포 커밋 확인: `git log --oneline origin/release/production..main`
 
 ## 프로젝트 구조
 

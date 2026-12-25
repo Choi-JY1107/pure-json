@@ -43,7 +43,7 @@
 | Styling | Tailwind CSS + DaisyUI | Tailwind CSS 4 + DaisyUI 5 |
 | Editor | Monaco Editor | monaco-editor ^0.52 |
 | i18n | sveltekit-i18n | Inlang Paraglide JS |
-| Deploy | Cloudflare Pages | Cloudflare Pages (GitHub 연동) |
+| Deploy | Cloudflare Pages | Cloudflare Workers (`release/production` 푸시 시 자동 배포) |
 | PWA | PWA 적용 | @vite-pwa/sveltekit |
 
 ## 4. 수익 모델 및 광고 배치
@@ -255,7 +255,7 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
 - [x] 예제를 실제 코드로 실행하는 테스트 추가 (`npm test`)
 - [ ] 나머지 3편: `what-is-json`, `json-vs-yaml-xml`, `json-rest-api`
 - [ ] JSON 뷰어 대용량 배열 렌더링 개선 (4.8MB에서 225,001행을 한 번에 그려 11.6초)
-- [ ] 배포, Search Console 사이트맵 재제출
+- [ ] 배포(`main`을 `release/production`에 병합 후 푸시), Search Console 사이트맵 재제출
 - [ ] 검색 클릭이 늘어난 것을 확인한 뒤 AdSense 재심사 신청
 - 상세: [ADR-011](decisions/011-measured-guides.md)
 
@@ -270,4 +270,4 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
 |---|---|
 | 구글 검색 노출 | "JSON Viewer" 등 주요 키워드 3페이지 이내 |
 | 페이지 체류 시간 | 평균 2분 이상 (에디터 사용 시간 확보) |
-| 서버 비용 | 0원 유지 (Cloudflare Pages 무료 티어) |
+| 서버 비용 | 0원 유지 (Cloudflare Workers 무료 티어) |
