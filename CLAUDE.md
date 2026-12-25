@@ -81,6 +81,7 @@ git switch main
 - `src/lib/content/`: 가이드와 뷰어 페이지에 싣는 입력, 오류 메시지, 스키마, 측정값. 페이지와 `tests/`가 같은 데이터를 쓴다 (ADR-011)
 - `tests/`: 가이드 예제를 실제 파서와 유틸로 실행하는 테스트, i18n 키 동기화 테스트, 트리 행 계산과 경로 표기 테스트
 - `scripts/measure-large-json.mjs`: 대용량 가이드의 Node 측정값 재현
+- `scripts/compare-formats.mjs`: JSON, YAML, XML 비교 가이드의 크기와 파싱 시간 재현
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)
 - `src/lib/paraglide/` — 자동 생성 i18n 런타임 (직접 수정 금지)
