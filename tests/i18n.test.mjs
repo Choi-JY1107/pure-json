@@ -41,3 +41,12 @@ for (const slug of MEASURED_GUIDES) {
 		}
 	});
 }
+
+test('home: tool counts match the tools grid', () => {
+	const grid = read('src/lib/components/home/ToolsGrid.svelte');
+	const count = String([...grid.matchAll(/href: '\//g)].length);
+	assert.equal(read('src/lib/components/home/Hero.svelte').match(/k: 'tools', v: '(\d+)'/)[1], count);
+	for (const [locale, all] of Object.entries(messages)) {
+		assert.equal(all.home_tools_title.match(/\d+/)?.[0], count, locale);
+	}
+});
