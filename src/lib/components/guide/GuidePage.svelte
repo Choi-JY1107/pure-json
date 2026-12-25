@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { MetaTags, JsonLd } from 'svelte-meta-tags';
 	import { page } from '$app/state';
-	import { AUTHOR, BASE_URL, CONTENT_DATES } from '$lib/config/site';
+	import { AUTHOR, BASE_URL, CONTENT_DATES, DEFAULT_LOCALE } from '$lib/config/site';
 	import { locale } from '$lib/stores/locale.svelte';
 	import AuthorByline from '$lib/components/ui/AuthorByline.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -37,6 +38,15 @@
 		relatedTools: Array<{ href: string; label: string }>;
 		faqs?: Array<{ question: string; answer: string }>;
 	} = $props();
+
+	// Pages are prerendered in English, and hydration keeps the server's markup for
+	// {@html} even when the client value differs. Rebuilding the article once after
+	// mount is what puts the Korean and Japanese text on the page.
+	let mounted = $state(false);
+	onMount(() => {
+		mounted = true;
+	});
+	let renderKey = $derived(mounted && locale.current !== DEFAULT_LOCALE);
 </script>
 
 <MetaTags title={metaTitle} description={metaDescription} />
@@ -83,6 +93,7 @@
 		<AuthorByline updated={modified} />
 	</header>
 
+	{#key renderKey}
 	<article class="guide-page__article prose prose-sm">
 		<!-- eslint-disable svelte/no-at-html-tags -- i18n values are first-party, not user input -->
 		<p class="guide-page__intro">{@html intro}</p>
@@ -151,6 +162,7 @@
 			{/each}
 		{/if}
 	</article>
+	{/key}
 </div>
 
 <style>
