@@ -69,7 +69,8 @@ git switch main
   - `guides/` — 교육 가이드 인덱스 및 6개 가이드 (what-is-json, json-vs-yaml-xml, json-syntax-errors, json-rest-api, json-schema, large-json-files)
 - `src/lib/components/` — Svelte 컴포넌트 (editor, layout, ui, tool, home, guide)
   - `editor/TreeView.svelte`: 보이는 행만 그리는 가상 트리 (ADR-012). 행 높이는 28px 고정이며
-    `ROW_HEIGHT`와 CSS 값이 같아야 한다. 스크롤 컨테이너도 이 컴포넌트가 맡는다
+    `ROW_HEIGHT`와 CSS 값이 같아야 한다. 스크롤 컨테이너도 이 컴포넌트가 맡는다.
+    각 행에 타입 이름을 표시하고, 키를 클릭하면 아래 막대에 경로와 복사 버튼이 나온다
   - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(15개 도구 내부 링크)
   - `tool/ToolPage.svelte` — 15개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`. 입력 에디터 구문 강조는 `inputLanguage`(기본 `json`), 출력은 `outputLanguage`
     - `mode="diff"`는 입력 2개를 받는다. 라벨은 `diffLeftLabel`/`diffRightLabel`/`diffResultLabel`, 샘플 버튼이 채우는 값은 `diffSampleLeft`/`diffSampleRight`(기본값은 json-diff용 쌍), 결과 패널 구문 강조는 `diffResultLanguage`(기본 `plaintext`)
@@ -77,8 +78,8 @@ git switch main
     - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
 - `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-to-schema, schema-validate, jwt-decode, json-sorter, json-diff, tree-parser, tree-rows)
-- `src/lib/content/`: 가이드에 싣는 입력, 오류 메시지, 스키마, 측정값. 페이지와 `tests/`가 같은 데이터를 쓴다 (ADR-011)
-- `tests/`: 가이드 예제를 실제 파서와 유틸로 실행하는 테스트, i18n 키 동기화 테스트, 트리 행 계산 테스트
+- `src/lib/content/`: 가이드와 뷰어 페이지에 싣는 입력, 오류 메시지, 스키마, 측정값. 페이지와 `tests/`가 같은 데이터를 쓴다 (ADR-011)
+- `tests/`: 가이드 예제를 실제 파서와 유틸로 실행하는 테스트, i18n 키 동기화 테스트, 트리 행 계산과 경로 표기 테스트
 - `scripts/measure-large-json.mjs`: 대용량 가이드의 Node 측정값 재현
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)

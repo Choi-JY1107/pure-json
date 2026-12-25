@@ -2,6 +2,7 @@
 	import ToolPage from '$lib/components/tool/ToolPage.svelte';
 	import Hero from '$lib/components/home/Hero.svelte';
 	import ToolsGrid from '$lib/components/home/ToolsGrid.svelte';
+	import { VIEWER_EXAMPLE_INPUT, VIEWER_EXAMPLE_OUTPUT } from '$lib/content/viewer';
 	import { getEditorStore } from '$lib/stores/editor';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -31,25 +32,15 @@
 			['""', 'string', m.viewer_ref_n4()],
 			['[] / {}', 'array / object', m.viewer_ref_n5()],
 			['root.user.address.city', 'path', m.viewer_ref_n6()],
-			['root.items[2].id', 'path', m.viewer_ref_n7()]
+			['root.items[2].id', 'path', m.viewer_ref_n7()],
+			['root["content-type"]', 'path', m.viewer_ref_n8()]
 		]
 	}}
 	examples={{
 		title: m.viewer_ex_title(),
 		intro: m.viewer_ex_intro(),
-		input: `{
-  "user": { "name": "Ada", "zip": "07030" },
-  "items": [
-    { "id": 1, "score": 9.5 },
-    { "id": 2, "score": null }
-  ]
-}`,
-		output: `root.user.name      string   "Ada"
-root.user.zip       string   "07030"
-root.items[0].id    number   1
-root.items[0].score number   9.5
-root.items[1].id    number   2
-root.items[1].score null     null`,
+		input: VIEWER_EXAMPLE_INPUT,
+		output: VIEWER_EXAMPLE_OUTPUT,
 		note: m.viewer_ex_note()
 	}}
 	pitfalls={{

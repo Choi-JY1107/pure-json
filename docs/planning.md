@@ -256,6 +256,8 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
 - [ ] 나머지 3편: `what-is-json`, `json-vs-yaml-xml`, `json-rest-api`
 - [x] JSON 뷰어 대용량 배열 렌더링 개선: 보이는 행만 그려 4.8MB가 11.6초에서 약 0.1초로 단축 ([ADR-012](decisions/012-virtual-tree.md))
 - [x] 뷰어 개선 배포 후 운영 사이트에서 재측정
+- [x] 뷰어에 타입 이름 표시와 경로 복사 추가: 설명에는 있었지만 화면에 없던 기능. 경로는 `root`부터 시작하고
+      단순한 이름이 아닌 키는 `root["content-type"]`처럼 따옴표로 감싼다 (`tests/tree-path.test.mjs`)
 - [x] 가이드 3편과 신규 도구 배포 (2026-12-26)
 - [ ] Search Console 사이트맵 재제출
 - [ ] 검색 클릭이 늘어난 것을 확인한 뒤 AdSense 재심사 신청
