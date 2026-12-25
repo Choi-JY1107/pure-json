@@ -1,0 +1,36 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const messages = Object.fromEntries(
+	['en', 'ko', 'ja'].map((locale) => [locale, JSON.parse(read(`i18n/messages/${locale}.json`))])
+);
+
+const MEASURED_GUIDES = ['large-json-files', 'json-syntax-errors', 'json-schema'];
+
+test('every locale holds the same message keys', () => {
+	const expected = Object.keys(messages.en).sort();
+	assert.deepEqual(Object.keys(messages.ko).sort(), expected);
+	assert.deepEqual(Object.keys(messages.ja).sort(), expected);
+});
+
+for (const slug of MEASURED_GUIDES) {
+	const prefix = `guide_${slug.replaceAll('-', '_')}_`;
+	const keys = Object.keys(messages.en).filter((key) => key.startsWith(prefix));
+	const sources = read(`src/routes/guides/${slug}/+page.svelte`) + read('src/routes/guides/+page.svelte');
+
+	test(`${slug}: page and messages reference each other completely`, () => {
+		const used = [...new Set(sources.match(new RegExp(`\\b${prefix}\\w+`, 'g')))];
+		assert.deepEqual(used.sort(), keys.sort());
+	});
+
+	test(`${slug}: copy follows the site rules in every locale`, () => {
+		for (const [locale, all] of Object.entries(messages)) {
+			for (const key of keys) {
+				// Braces are placeholders to Paraglide, so a literal one breaks the message.
+				assert.doesNotMatch(all[key], /[·—{}]/, `${locale} ${key}`);
+			}
+		}
+	});
+}
