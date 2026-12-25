@@ -7,7 +7,14 @@ const messages = Object.fromEntries(
 	['en', 'ko', 'ja'].map((locale) => [locale, JSON.parse(read(`i18n/messages/${locale}.json`))])
 );
 
-const MEASURED_GUIDES = ['large-json-files', 'json-syntax-errors', 'json-schema'];
+const MEASURED_GUIDES = [
+	'what-is-json',
+	'json-syntax-errors',
+	'json-vs-yaml-xml',
+	'json-rest-api',
+	'json-schema',
+	'large-json-files'
+];
 
 test('every locale holds the same message keys', () => {
 	const expected = Object.keys(messages.en).sort();
