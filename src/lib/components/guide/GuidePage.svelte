@@ -24,10 +24,15 @@
 		published?: string;
 		modified?: string;
 		sections: Array<{
-			title: string;
+			/** Omit to continue the previous section with another block. */
+			title?: string;
 			paragraphs: string[];
 			list?: string[];
 			codeExample?: string;
+			/** Cells are plain text. Columns named in `code` render as code. */
+			table?: { headers: string[]; rows: string[][]; code?: number[] };
+			/** Shown after the table or code, for text that comments on it. */
+			after?: string[];
 		}>;
 		relatedTools: Array<{ href: string; label: string }>;
 		faqs?: Array<{ question: string; answer: string }>;
@@ -83,7 +88,7 @@
 		<p class="guide-page__intro">{@html intro}</p>
 
 		{#each sections as section, i (i)}
-			<h2>{section.title}</h2>
+			{#if section.title}<h2>{section.title}</h2>{/if}
 			{#each section.paragraphs as paragraph, j (j)}
 				<p>{@html paragraph}</p>
 			{/each}
@@ -97,6 +102,33 @@
 			{#if section.codeExample}
 				<pre><code>{section.codeExample}</code></pre>
 			{/if}
+			{#if section.table}
+				<div class="guide-page__table-wrap">
+					<table class="guide-page__table">
+						<thead>
+							<tr>
+								{#each section.table.headers as header, j (j)}
+									<th>{header}</th>
+								{/each}
+							</tr>
+						</thead>
+						<tbody>
+							{#each section.table.rows as row, r (r)}
+								<tr>
+									{#each row as cell, j (j)}
+										<td>
+											{#if section.table.code?.includes(j)}<code>{cell}</code>{:else}{cell}{/if}
+										</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+			{#each section.after ?? [] as paragraph, j (j)}
+				<p>{@html paragraph}</p>
+			{/each}
 		{/each}
 
 		{#if relatedTools.length > 0}
@@ -147,6 +179,28 @@
 	.guide-page__intro {
 		@apply text-lg;
 		color: var(--md-on-surface-variant);
+	}
+
+	/* Measurement and comparison tables */
+	.guide-page__table-wrap {
+		@apply overflow-x-auto rounded-xl my-4;
+		border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+	}
+	.guide-page__table {
+		@apply w-full m-0 text-[0.8125rem] border-collapse;
+	}
+	.guide-page__table th {
+		@apply px-3 py-2 text-left text-xs font-semibold;
+		color: var(--md-on-surface-variant);
+		background: var(--md-surface-container-low);
+	}
+	.guide-page__table td {
+		@apply px-3 py-2 align-top;
+		min-width: 6rem;
+		border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 30%, transparent);
+	}
+	.guide-page__table code {
+		overflow-wrap: anywhere;
 	}
 
 	/* Related tools as pills */
