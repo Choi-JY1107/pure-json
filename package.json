@@ -8,6 +8,7 @@
     "build": "paraglide-js compile --project ./i18n/project.inlang --outdir ./src/lib/paraglide && vite build",
     "preview": "npm run build && wrangler dev",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.mjs\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "gen": "wrangler types",

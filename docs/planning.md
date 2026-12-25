@@ -249,6 +249,16 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
       - 검증 방법: 레퍼런스 표 8행, 예시 입출력, 함정 3건의 코드 블록을 전부 Node에서
         유틸을 실행해 출력과 대조했다
 
+### Phase 3.8: 가이드를 실측 콘텐츠로 교체 (In Progress, 2026-12-26)
+
+- [x] 검색 노출 상위 3편 재작성: `large-json-files`, `json-syntax-errors`, `json-schema`
+- [x] 예제를 실제 코드로 실행하는 테스트 추가 (`npm test`)
+- [ ] 나머지 3편: `what-is-json`, `json-vs-yaml-xml`, `json-rest-api`
+- [ ] JSON 뷰어 대용량 배열 렌더링 개선 (4.8MB에서 225,001행을 한 번에 그려 11.6초)
+- [ ] 배포, Search Console 사이트맵 재제출
+- [ ] 검색 클릭이 늘어난 것을 확인한 뒤 AdSense 재심사 신청
+- 상세: [ADR-011](decisions/011-measured-guides.md)
+
 ### Phase 4: 수익화 — Pending
 
 - [ ] AdSense 승인 후 광고 배치 최적화 (현재 하단 AdSlot만 활성)
