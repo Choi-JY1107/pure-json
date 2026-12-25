@@ -109,6 +109,7 @@
 	"tab_tree": "ツリー",
 	"tree_invalid_json": "無効なJSON: ツリービューを表示できません",
 	"tree_paste_json": "JSONを貼り付けるとツリービューが表示されます",
+	"tree_path_hint": "キーをクリックするとパスが表示されます。",
 	"sidebar_group_tools": "ツール",
 	"sidebar_group_convert": "変換",
 	"sidebar_group_from_json": "JSONから変換",

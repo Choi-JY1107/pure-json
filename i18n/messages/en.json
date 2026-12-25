@@ -109,6 +109,7 @@
 	"tab_tree": "Tree",
 	"tree_invalid_json": "Invalid JSON: cannot display tree view",
 	"tree_paste_json": "Paste JSON to see tree view",
+	"tree_path_hint": "Click a key to see its path.",
 	"sidebar_group_tools": "Tools",
 	"sidebar_group_convert": "Convert",
 	"sidebar_group_from_json": "From JSON",
