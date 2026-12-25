@@ -6,7 +6,7 @@
 	type Tok = { k: string; v: string; t: 'string' | 'number' | 'keyword' };
 	const lines: Tok[] = [
 		{ k: 'name', v: '"PureJSON"', t: 'string' },
-		{ k: 'tools', v: '10', t: 'number' },
+		{ k: 'tools', v: '15', t: 'number' },
 		{ k: 'runsIn', v: '"your browser"', t: 'string' },
 		{ k: 'dataLeaves', v: 'false', t: 'keyword' },
 		{ k: 'tracking', v: 'null', t: 'keyword' },
