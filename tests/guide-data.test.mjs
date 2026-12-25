@@ -26,6 +26,7 @@ import { TREE_ROWS, SAMPLE_RECORD } from '../src/lib/content/large-files.ts';
 import { validateAgainstSchema } from '../src/lib/utils/schema-validate.ts';
 import { jsonToSchema } from '../src/lib/utils/json-to-schema.ts';
 import { parseJsonToTree } from '../src/lib/utils/tree-parser.ts';
+import { flattenTree } from '../src/lib/utils/tree-rows.ts';
 
 /** What V8 says about the input, or the re-serialized value when it parses. */
 function v8(input) {
@@ -91,10 +92,8 @@ test('schema guide: the same tuple flips result with the dialect', () => {
 });
 
 test('large files guide: visible tree rows match what the viewer opens', () => {
-	const visible = (node) =>
-		1 + (node.expanded ? (node.children ?? []).reduce((sum, child) => sum + visible(child), 0) : 0);
 	const record = JSON.parse(SAMPLE_RECORD);
 	for (const { records, rows } of TREE_ROWS) {
-		assert.equal(visible(parseJsonToTree(Array(records).fill(record))), rows);
+		assert.equal(flattenTree(parseJsonToTree(Array(records).fill(record)), new Set()).length, rows);
 	}
 });

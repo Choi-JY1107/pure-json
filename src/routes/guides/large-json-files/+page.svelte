@@ -47,8 +47,8 @@
 			title: m.guide_large_json_files_s3_title(),
 			paragraphs: [m.guide_large_json_files_s3_p1()],
 			table: {
-				headers: [m.guide_large_json_files_th_records(), m.guide_large_json_files_th_size(), m.guide_large_json_files_th_rows(), m.guide_large_json_files_th_time()],
-				rows: TREE_ROWS.map((r) => [count.format(r.records), r.size, count.format(r.rows), r.time])
+				headers: [m.guide_large_json_files_th_records(), m.guide_large_json_files_th_size(), m.guide_large_json_files_th_rows(), m.guide_large_json_files_th_time(), m.guide_large_json_files_th_time_visible()],
+				rows: TREE_ROWS.map((r) => [count.format(r.records), r.size, count.format(r.rows), r.allRows, r.visibleRows])
 			},
 			after: [m.guide_large_json_files_s3_p2(), m.guide_large_json_files_s3_p3()]
 		},
