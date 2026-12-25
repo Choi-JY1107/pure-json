@@ -31,6 +31,7 @@ PureJSON — 100% 클라이언트 사이드 JSON 도구 모음 웹앱
 npm run dev        # 개발 서버
 npm run build      # paraglide 컴파일 + vite 빌드
 npm run check      # svelte-check 타입 검사
+npm test           # 가이드 예제와 i18n 검증 (Node 내장 테스트 러너)
 npm run lint       # ESLint (flat config)
 npm run lint:fix   # ESLint 자동 수정
 ```
@@ -54,6 +55,9 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
     - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
 - `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-to-schema, schema-validate, jwt-decode, json-sorter, json-diff, tree-parser)
+- `src/lib/content/`: 가이드에 싣는 입력, 오류 메시지, 스키마, 측정값. 페이지와 `tests/`가 같은 데이터를 쓴다 (ADR-011)
+- `tests/`: 가이드 예제를 실제 파서와 유틸로 실행하는 테스트, i18n 키 동기화 테스트
+- `scripts/measure-large-json.mjs`: 대용량 가이드의 Node 측정값 재현
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)
 - `src/lib/paraglide/` — 자동 생성 i18n 런타임 (직접 수정 금지)
@@ -100,6 +104,9 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 - **콘텐츠를 접어두지 말 것** — 아코디언 안의 텍스트는 심사자에게 보이지 않는다.
 - **가이드가 실제 콘텐츠 축이다** — 도구 하단 설명은 구글이 콘텐츠로 세지 않는다.
   분량을 늘려야 한다면 `src/routes/guides/`를 늘린다.
+
+- **가이드의 예제와 수치는 `src/lib/content/`에 두고 테스트로 고정할 것**: 가이드 본문에 직접 적은
+  주장 여러 건이 실제 동작과 달랐다 (ADR-011). 메시지 파일에는 설명 문장만 둔다.
 
 ### 에디터 상태 관리
 
