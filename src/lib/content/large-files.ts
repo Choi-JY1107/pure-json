@@ -25,16 +25,16 @@ export const PARSE_ROWS = [
 ];
 
 /**
- * Time from opening the file to the tree being laid out, in Chrome 156. `allRows` is the
- * viewer before ADR-012, measured on the deployed site. `visibleRows` is the current
- * viewer, the median of five loads on the development server.
+ * Time from opening the file to the tree being laid out, on the deployed site. `allRows`
+ * is the viewer before ADR-012 in Chrome 156. `visibleRows` is the current viewer in
+ * Chrome 159, the median of at least seven loads.
  */
 export const TREE_ROWS = [
-	{ records: 500, size: '97 KB', rows: 4501, allRows: '0.13 s', visibleRows: '16 ms' },
-	{ records: 2500, size: '489 KB', rows: 22501, allRows: '0.7 s', visibleRows: '23 ms' },
-	{ records: 5000, size: '979 KB', rows: 45001, allRows: '1.8 s', visibleRows: '30 ms' },
-	{ records: 12500, size: '2.4 MB', rows: 112501, allRows: '6.7 s', visibleRows: '47 ms' },
-	{ records: 25000, size: '4.8 MB', rows: 225001, allRows: '11.6 s', visibleRows: '80 ms' }
+	{ records: 500, size: '97 KB', rows: 4501, allRows: '0.13 s', visibleRows: '0.02 s' },
+	{ records: 2500, size: '489 KB', rows: 22501, allRows: '0.7 s', visibleRows: '0.06 s' },
+	{ records: 5000, size: '979 KB', rows: 45001, allRows: '1.8 s', visibleRows: '0.09 s' },
+	{ records: 12500, size: '2.4 MB', rows: 112501, allRows: '6.7 s', visibleRows: '0.19 s' },
+	{ records: 25000, size: '4.8 MB', rows: 225001, allRows: '11.6 s', visibleRows: '0.11 s' }
 ];
 
 /** 250,000 records: raw size, gzip size. Labels are translated on the page. */
