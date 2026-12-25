@@ -254,8 +254,8 @@ JSON 단일 포맷만 다루는 범위가 좁다는 판단. 변환기가 한 방
 - [x] 검색 노출 상위 3편 재작성: `large-json-files`, `json-syntax-errors`, `json-schema`
 - [x] 예제를 실제 코드로 실행하는 테스트 추가 (`npm test`)
 - [ ] 나머지 3편: `what-is-json`, `json-vs-yaml-xml`, `json-rest-api`
-- [x] JSON 뷰어 대용량 배열 렌더링 개선: 보이는 행만 그려 4.8MB가 11.6초에서 80ms로 단축 ([ADR-012](decisions/012-virtual-tree.md))
-- [ ] 뷰어 개선 배포 후 운영 사이트에서 재측정
+- [x] JSON 뷰어 대용량 배열 렌더링 개선: 보이는 행만 그려 4.8MB가 11.6초에서 약 0.1초로 단축 ([ADR-012](decisions/012-virtual-tree.md))
+- [x] 뷰어 개선 배포 후 운영 사이트에서 재측정
 - [x] 가이드 3편과 신규 도구 배포 (2026-12-26)
 - [ ] Search Console 사이트맵 재제출
 - [ ] 검색 클릭이 늘어난 것을 확인한 뒤 AdSense 재심사 신청
