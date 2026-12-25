@@ -555,7 +555,7 @@
 		@apply h-80;
 	}
 	.tp__tree {
-		@apply h-[calc(100vh-20rem)] overflow-auto p-5;
+		@apply h-[calc(100vh-20rem)];
 	}
 	.tp__empty {
 		@apply h-full flex flex-col items-center justify-center gap-2 text-sm;

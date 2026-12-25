@@ -7,7 +7,7 @@ https://purejson.dev
 ## 프로젝트 개요
 
 구글 검색 유입(SEO)을 통한 광고 수익 창출을 목표로 하는 JSON 도구 웹앱.
-운영비 0원(Cloudflare Pages 무료 티어)으로 유지하며, 보안 강조를 통한 사용자 신뢰와 체류 시간 확보가 핵심 전략.
+운영비 0원(Cloudflare Workers 무료 티어)으로 유지하며, 보안 강조를 통한 사용자 신뢰와 체류 시간 확보가 핵심 전략.
 
 ### 핵심 가치
 
@@ -28,12 +28,12 @@ https://purejson.dev
 ## 기술 스택
 
 - **Framework:** SvelteKit 2 + Svelte 5 (runes)
-- **Build:** Vite 6, `adapter-static` (prerender)
+- **Build:** Vite 6, `adapter-cloudflare` (prerender)
 - **Styling:** Tailwind CSS 4 + DaisyUI 5
 - **Editor:** Monaco Editor (브라우저 내장 워커 활용)
 - **i18n:** Inlang Paraglide JS (en, ko, ja)
 - **PWA:** @vite-pwa/sveltekit (Workbox)
-- **Deploy:** Cloudflare Pages (GitHub 연동 자동 배포)
+- **Deploy:** Cloudflare Workers (`release/production` 푸시 시 자동 배포)
 - **Lint:** ESLint 9+ (flat config) + typescript-eslint + eslint-plugin-svelte
 
 ## 개발
@@ -41,7 +41,7 @@ https://purejson.dev
 ```bash
 npm install
 npm run dev          # 개발 서버 (http://localhost:5173)
-npm run build        # i18n 컴파일 + 프로덕션 빌드 → build/
+npm run build        # i18n 컴파일 + 프로덕션 빌드 → .svelte-kit/cloudflare/
 npm run preview      # 빌드 결과 프리뷰
 npm run check        # svelte-check 타입 검사
 npm run lint         # ESLint
@@ -92,7 +92,7 @@ URL 경로 기반 로케일 라우팅: `/{lang}/json-viewer`
 
 ## 배포
 
-Cloudflare Pages에 GitHub 연동 자동 배포. `adapter-static` 사용으로 `build/` 디렉토리의 정적 파일을 서빙. Brotli/Gzip 사전 압축 포함.
+`release/production` 브랜치에 푸시하면 Cloudflare Workers Builds가 자동으로 빌드하고 배포한다. `main` 푸시만으로는 배포되지 않는다. `adapter-cloudflare`를 사용하며 산출물은 `.svelte-kit/cloudflare/`에 생성된다. 자세한 절차는 [CLAUDE.md](CLAUDE.md)의 배포 항목 참고.
 
 ## 라이선스
 
