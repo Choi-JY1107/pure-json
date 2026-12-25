@@ -6,11 +6,18 @@ function getType(value: unknown): TreeNode['type'] {
 	return typeof value as TreeNode['type'];
 }
 
+const PLAIN_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+/** Dot notation where both JavaScript and jq accept it, a quoted key everywhere else. */
+function keyPath(parent: string, key: string): string {
+	return PLAIN_KEY.test(key) ? `${parent}.${key}` : `${parent}[${JSON.stringify(key)}]`;
+}
+
 export function parseJsonToTree(
 	value: unknown,
 	key: string = 'root',
 	depth: number = 0,
-	path: string = ''
+	path: string = key
 ): TreeNode {
 	const type = getType(value);
 	const node: TreeNode = {
@@ -18,13 +25,13 @@ export function parseJsonToTree(
 		value,
 		type,
 		depth,
-		path: path || key,
+		path,
 		expanded: depth < 2
 	};
 
 	if (type === 'object' && value !== null) {
 		node.children = Object.entries(value as Record<string, unknown>).map(([k, v]) =>
-			parseJsonToTree(v, k, depth + 1, `${path}.${k}`)
+			parseJsonToTree(v, k, depth + 1, keyPath(path, k))
 		);
 	} else if (type === 'array') {
 		node.children = (value as unknown[]).map((v, i) =>
