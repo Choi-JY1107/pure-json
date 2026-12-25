@@ -17,6 +17,10 @@ PureJSON — 100% 클라이언트 사이드 JSON 도구 모음 웹앱
 - Monaco Editor (코드 편집기)
 - Inlang Paraglide JS (i18n: en, ko, ja)
 - @vite-pwa/sveltekit (오프라인 PWA)
+- ajv (JSON Schema 검증기 전용 런타임 의존성, ADR-010)
+  - draft별 엔트리포인트가 다르다. `ajv`는 draft-07, `ajv/dist/2020.js`는 2020-12
+  - 서브패스 임포트에는 확장자가 필요하다. prerender가 Node에서 돌기 때문
+  - 내부적으로 `new Function`을 쓴다. CSP를 도입하면 `unsafe-eval`이 필요하다
 - Adapter: `@sveltejs/adapter-cloudflare`를 먼저 시도하고 없으면 `adapter-static`으로 폴백 (`svelte.config.js`)
   - 실제 산출물은 **`.svelte-kit/cloudflare/`** (adapter-cloudflare가 설치되어 있어 이쪽이 선택됨)
   - 루트의 `build/`는 adapter-static 시절의 낡은 디렉토리이므로 빌드 결과 확인에 쓰지 말 것
@@ -27,6 +31,7 @@ PureJSON — 100% 클라이언트 사이드 JSON 도구 모음 웹앱
 npm run dev        # 개발 서버
 npm run build      # paraglide 컴파일 + vite 빌드
 npm run check      # svelte-check 타입 검사
+npm test           # 가이드 예제와 i18n 검증 (Node 내장 테스트 러너)
 npm run lint       # ESLint (flat config)
 npm run lint:fix   # ESLint 자동 수정
 ```
@@ -39,20 +44,25 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 ## 프로젝트 구조
 
 - `src/routes/` — 페이지 라우트 (lang prefix 없음, Paraglide가 브라우저 언어 감지)
-  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `json-to-xml/`, `json-diff/`
+  - `+page.svelte` (JSON Viewer, 루트), `json-formatter/`, `json-minifier/`, `json-sorter/`, `json-to-typescript/`, `json-to-yaml/`, `json-to-csv/`, `csv-to-json/`, `yaml-to-json/`, `json-to-xml/`, `xml-to-json/`, `json-to-schema/`, `json-schema-validator/`, `jwt-decoder/`, `json-diff/`
   - `privacy/`, `terms/`, `about/`, `contact/` — 정책/정보/연락처 페이지 (contact는 mailto: contact@purejson.org)
   - `guides/` — 교육 가이드 인덱스 및 6개 가이드 (what-is-json, json-vs-yaml-xml, json-syntax-errors, json-rest-api, json-schema, large-json-files)
 - `src/lib/components/` — Svelte 컴포넌트 (editor, layout, ui, tool, home, guide)
-  - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(10개 도구 내부 링크)
-  - `tool/ToolPage.svelte` — 10개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`
-    - `howto`/`features`/`usecases`는 ADR-009에서 제거했다. 10개 페이지에 동일 골격으로 반복되어 자동 생성 페이지로 보이게 만드는 요인이었다. **다시 추가하지 말 것**
+  - `home/` — 홈 전용: `Hero.svelte`(자기 설명 JSON 시그니처), `ToolsGrid.svelte`(15개 도구 내부 링크)
+  - `tool/ToolPage.svelte` — 15개 도구 공통 컴포넌트. `hero`/`belowContent` 스니펫으로 홈에서 히어로/그리드 주입. 콘텐츠 prop: `intro`, `body`(문단 배열), `deep`(심층 해설), `reference`(3열 동작 표), `examples`(입출력 코드쌍), `pitfalls`(함정), `faqs`. 입력 에디터 구문 강조는 `inputLanguage`(기본 `json`), 출력은 `outputLanguage`
+    - `mode="diff"`는 입력 2개를 받는다. 라벨은 `diffLeftLabel`/`diffRightLabel`/`diffResultLabel`, 샘플 버튼이 채우는 값은 `diffSampleLeft`/`diffSampleRight`(기본값은 json-diff용 쌍), 결과 패널 구문 강조는 `diffResultLanguage`(기본 `plaintext`)
+    - `howto`/`features`/`usecases`는 ADR-009에서 제거했다. 모든 도구 페이지에 동일 골격으로 반복되어 자동 생성 페이지로 보이게 만드는 요인이었다. **다시 추가하지 말 것**
     - FAQ는 접지 않는다(`<details>` 금지). 최대 콘텐츠 블록이 기본 접힌 상태였던 것이 AdSense 감점 요인이었다 (ADR-009)
   - `ui/AuthorByline.svelte` — 실명 저자 + 최종 수정일. 도구/가이드/About에 사용 (E-E-A-T, ADR-008)
-- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, to-xml, json-sorter, json-diff, tree-parser)
+- `src/lib/utils/` — JSON 처리 로직 (formatter, to-ts, to-yaml, to-csv, csv-to-json, yaml-to-json, to-xml, xml-to-json, json-to-schema, schema-validate, jwt-decode, json-sorter, json-diff, tree-parser)
+- `src/lib/content/`: 가이드에 싣는 입력, 오류 메시지, 스키마, 측정값. 페이지와 `tests/`가 같은 데이터를 쓴다 (ADR-011)
+- `tests/`: 가이드 예제를 실제 파서와 유틸로 실행하는 테스트, i18n 키 동기화 테스트
+- `scripts/measure-large-json.mjs`: 대용량 가이드의 Node 측정값 재현
 - `src/lib/stores/` — Svelte 상태 관리 (editor.svelte.ts, theme.svelte.ts)
 - `src/lib/config/site.ts` — 사이트 설정 (로케일, 페이지 목록, URL, `GITHUB_URL`, `AUTHOR`, `CONTENT_DATES`)
 - `src/lib/paraglide/` — 자동 생성 i18n 런타임 (직접 수정 금지)
-- `src/lib/monaco/` — Monaco 에디터 초기화
+- `src/lib/monaco/` — Monaco 에디터 초기화. 언어는 cherry-pick 임포트이므로 새 언어를 쓰려면
+  `index.ts`와 `vite.config.ts`의 `optimizeDeps.include` 양쪽에 contribution을 추가해야 한다
 - `i18n/messages/` — 번역 메시지 파일 (en.json, ko.json, ja.json)
 - `docs/planning.md` — 기획안 및 로드맵
 - `docs/decisions/` — ADR (Architecture Decision Records)
@@ -94,6 +104,9 @@ wrangler 번들이 `punycode`를 bare로 require해 Node의 deprecated 내장 �
 - **콘텐츠를 접어두지 말 것** — 아코디언 안의 텍스트는 심사자에게 보이지 않는다.
 - **가이드가 실제 콘텐츠 축이다** — 도구 하단 설명은 구글이 콘텐츠로 세지 않는다.
   분량을 늘려야 한다면 `src/routes/guides/`를 늘린다.
+
+- **가이드의 예제와 수치는 `src/lib/content/`에 두고 테스트로 고정할 것**: 가이드 본문에 직접 적은
+  주장 여러 건이 실제 동작과 달랐다 (ADR-011). 메시지 파일에는 설명 문장만 둔다.
 
 ### 에디터 상태 관리
 

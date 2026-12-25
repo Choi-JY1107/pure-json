@@ -49,6 +49,7 @@ export default defineConfig({
 			'monaco-editor/esm/vs/language/json/monaco.contribution',
 			'monaco-editor/esm/vs/basic-languages/typescript/typescript.contribution',
 			'monaco-editor/esm/vs/basic-languages/yaml/yaml.contribution',
+			'monaco-editor/esm/vs/basic-languages/xml/xml.contribution',
 		]
 	},
 	build: {

@@ -17,6 +17,7 @@
 	actionLabel={m.btn_convert()}
 	inputLabel={m.csv_input_label()}
 	outputLabel={m.json_output_label()}
+	inputLanguage="plaintext"
 	outputLanguage="json"
 	intro={m.csv_to_json_intro()}
 	body={[m.csv_to_json_body1(), m.csv_to_json_body2()]}
