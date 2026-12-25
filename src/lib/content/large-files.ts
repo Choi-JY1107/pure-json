@@ -1,8 +1,8 @@
 /**
  * Measurements behind the large files guide.
  *
- * Reproduce the Node figures with `node scripts/measure-large-json.mjs`. The tree
- * timings were taken in Chrome 156 on the deployed viewer. Sizes use 1 MB = 1,048,576 bytes.
+ * Reproduce the Node figures with `node scripts/measure-large-json.mjs`. Sizes use
+ * 1 MB = 1,048,576 bytes.
  */
 
 export const SAMPLE_RECORD = `{
@@ -24,12 +24,17 @@ export const PARSE_ROWS = [
 	['500,000', '97.6 MB', '313 ms', '269 ms', '162 MB']
 ];
 
+/**
+ * Time from opening the file to the tree being laid out, in Chrome 156. `allRows` is the
+ * viewer before ADR-012, measured on the deployed site. `visibleRows` is the current
+ * viewer, the median of five loads on the development server.
+ */
 export const TREE_ROWS = [
-	{ records: 500, size: '97 KB', rows: 4501, time: '0.13 s' },
-	{ records: 2500, size: '489 KB', rows: 22501, time: '0.7 s' },
-	{ records: 5000, size: '979 KB', rows: 45001, time: '1.8 s' },
-	{ records: 12500, size: '2.4 MB', rows: 112501, time: '6.7 s' },
-	{ records: 25000, size: '4.8 MB', rows: 225001, time: '11.6 s' }
+	{ records: 500, size: '97 KB', rows: 4501, allRows: '0.13 s', visibleRows: '16 ms' },
+	{ records: 2500, size: '489 KB', rows: 22501, allRows: '0.7 s', visibleRows: '23 ms' },
+	{ records: 5000, size: '979 KB', rows: 45001, allRows: '1.8 s', visibleRows: '30 ms' },
+	{ records: 12500, size: '2.4 MB', rows: 112501, allRows: '6.7 s', visibleRows: '47 ms' },
+	{ records: 25000, size: '4.8 MB', rows: 225001, allRows: '11.6 s', visibleRows: '80 ms' }
 ];
 
 /** 250,000 records: raw size, gzip size. Labels are translated on the page. */

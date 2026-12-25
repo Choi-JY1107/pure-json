@@ -88,7 +88,7 @@
 		@apply flex-1 min-h-0;
 	}
 	.dual-view__tree {
-		@apply h-full overflow-auto p-2 bg-surface
+		@apply h-full bg-surface
 		       rounded-b-lg border border-surface-container border-t-0;
 	}
 	.dual-view__empty {
