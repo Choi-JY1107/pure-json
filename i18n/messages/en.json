@@ -15,7 +15,7 @@
 	"home_hero_subtitle": "Format, convert, diff, and explore JSON entirely in your browser.\nNo uploads, no accounts, no tracking. Just fast and private tools.",
 	"home_hero_cta_primary": "Open JSON Viewer",
 	"home_hero_cta_secondary": "Read the guides",
-	"home_tools_title": "Ten tools, one private workspace",
+	"home_tools_title": "15 tools, one private workspace",
 	"home_tools_subtitle": "Everything you need to read, transform, and validate JSON.\nEvery tool runs 100% on your device.",
 	"viewer_body1": "Reading a large payload as text means holding the bracket nesting in your head while you scan. A tree does that for you: each object and array becomes a node you can collapse, so you can hide the ninety percent of the document you do not care about and look only at the branch you do. The raw editor stays alongside it, because sometimes you want to search the text.",
 	"viewer_body2": "The tree also makes types explicit, which text does not. In raw JSON, 42 and \"42\" differ by two characters that are easy to skim past, and null, an empty string, and a missing key look similar enough to confuse when you are scanning quickly. Each node here carries its type, which turns a class of debugging question into something you can answer by looking.",
