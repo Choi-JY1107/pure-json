@@ -8,8 +8,8 @@
 		{ k: 'name', v: '"PureJSON"', t: 'string' },
 		{ k: 'tools', v: '15', t: 'number' },
 		{ k: 'runsIn', v: '"your browser"', t: 'string' },
-		{ k: 'dataLeaves', v: 'false', t: 'keyword' },
-		{ k: 'tracking', v: 'null', t: 'keyword' },
+		{ k: 'jsonLeaves', v: 'false', t: 'keyword' },
+		{ k: 'accounts', v: 'null', t: 'keyword' },
 		{ k: 'offline', v: 'true', t: 'keyword' },
 		{ k: 'price', v: '"$0"', t: 'string' }
 	];
