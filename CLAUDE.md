@@ -103,6 +103,7 @@ git switch main
 
 - 팔레트: 잉크 블루블랙 베이스 + 아이리스(primary)/에메랄드(tertiary)/앰버(number)/핑크(keyword) 구문 강조 파생. `app.css`의 `--md-*` 토큰 정의
 - 폰트: Display `Bricolage Grotesque`, Body `Inter`, Mono `JetBrains Mono` (모노는 라벨/키/eyebrow 등 구조 요소용)
+- 개인정보 카피: 약속하는 것은 "입력한 JSON이 기기 밖으로 나가지 않는다"까지다. 전 페이지에 AdSense와 Cloudflare Web Analytics가 있으므로 "추적 없음", "쿠키 없음", "데이터 수집 없음"은 쓰지 말 것. 외부 서비스를 추가하면 `privacy/`도 함께 고친다
 - 카피 규칙: 설명에 `·`/`—` 금지, 여러 문장은 문장 단위 줄바꿈(`\n` + `white-space: pre-line`)
 
 ### CSS / BEM 방법론
