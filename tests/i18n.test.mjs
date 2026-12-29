@@ -50,3 +50,19 @@ test('home: tool counts match the tools grid', () => {
 		assert.equal(all.home_tools_title.match(/\d+/)?.[0], count, locale);
 	}
 });
+
+// AdSense and Cloudflare Web Analytics run on every page, so blanket claims would be false.
+test('privacy: copy does not deny cookies, analytics or tracking', () => {
+	const denials = {
+		en: /no (tracking|cookies|data collection)|no other third-party analytics|does not collect user data/i,
+		ko: /추적도 없이|쿠키 없음|데이터 수집 없음|다른 제3자 분석|데이터를 수집하지 않으므로/,
+		ja: /追跡もなし|Cookieなし|データ収集なし|他のサードパーティの分析|データを収集しないため/
+	};
+	for (const [locale, all] of Object.entries(messages)) {
+		const found = Object.keys(all).filter((key) => denials[locale].test(all[key]));
+		assert.deepEqual(found, [], locale);
+		assert.match(all.privacy_section4_p1, /AdSense/);
+		assert.match(all.privacy_section4_p2, /Cloudflare/);
+	}
+	assert.doesNotMatch(read('src/lib/components/home/Hero.svelte'), /k: 'tracking'/);
+});
