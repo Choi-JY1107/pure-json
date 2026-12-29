@@ -116,6 +116,7 @@
 - [x] 가이드 6개 확충 (각 섹션+FAQ 추가로 800단어 수준, 3개 언어)
 - [ ] **배포 필수**: main → release/production 병합 (Cloudflare 배포 트리거는 release/production)
 - [ ] Search Console 인덱싱 완료 대기
+- [x] 추적과 쿠키가 없다는 문구를 실제 사용 서비스(AdSense, Cloudflare Web Analytics)에 맞게 수정 (2026-12-29)
 - [ ] AdSense 재신청
 - 상세: [ADR-006](decisions/006-adsense-rejection-analysis.md)
 

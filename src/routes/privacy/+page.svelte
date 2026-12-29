@@ -31,6 +31,17 @@
 		<h2>{m.privacy_section4_title()}</h2>
 		<p>{m.privacy_section4_p1()}</p>
 		<p>{m.privacy_section4_p2()}</p>
+		<ul>
+			<li>
+				<a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">https://adssettings.google.com</a>
+			</li>
+			<li>
+				<a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">https://policies.google.com/technologies/partner-sites</a>
+			</li>
+			<li>
+				<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">https://www.cloudflare.com/privacypolicy/</a>
+			</li>
+		</ul>
 
 		<h2>{m.privacy_section5_title()}</h2>
 		<p>{m.privacy_section5_p1()}</p>
